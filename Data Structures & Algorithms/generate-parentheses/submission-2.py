@@ -1,20 +1,20 @@
 class Solution:
-
-    def generateParenthesis(self, n: int) -> List[str]:
-        wellFormedParens = []
-
-        def helper(curString: str, nOpen: int, nClose: int):
-            if nOpen == nClose == 0:
-                wellFormedParens.append(curString)
+    def generateParenthesis(self, n: int) -> list[str]:
+        res = []
+        def helper(curCombo, nOpen, nClose):
+            nonlocal res
+            if nOpen == nClose == n:
+                res.append(''.join(curCombo))
                 return
-
-            if nOpen > 0:
-                helper(curString + '(', nOpen - 1, nClose)
-            if nClose > nOpen:
-                helper(curString + ')', nOpen, nClose - 1)
-
-        helper('', n, n)
-        return wellFormedParens
+            
+            if nOpen < n:
+                curCombo.append('(')
+                helper(curCombo, nOpen + 1, nClose)
+                curCombo.pop()
+            if nClose < nOpen:
+                curCombo.append(')')
+                helper(curCombo, nOpen, nClose + 1)
+                curCombo.pop()
         
-        
-      
+        helper([], 0, 0)
+        return res
